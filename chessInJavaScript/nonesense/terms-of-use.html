@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms Of Use</title>
+</head>
+<body>
+    <h1>Terms Of Use</h1>
+    <p>You know, as the #1 ranked chess website in the world (from the bottom), it is extremely important to manage how you, the user, uses this website. These Terms of Use apply to your access to and use of our website, services, and applications. Please read them carefully.</p>
+    <button style="cursor:pointer">Show More</button>
+    <p id="show" hidden>just go to the main page and don't waste our time. And also, it's not like it's your choice to go back, <b>we make you go back!</b></p>
+    <script>
+        document.querySelector("button").addEventListener("click", () => {
+            document.getElementById("show").hidden = false;
+            setTimeout(()=>window.location.href = "../index.html",8000);
+        });
+    </script>
+</body>
+</html>

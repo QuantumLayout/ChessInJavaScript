@@ -1,0 +1,231 @@
+@keyframes thinking {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+:root {
+    --square-width: 65px;
+}
+body {
+    margin: 0;
+}
+body * {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+}
+.darkTheme {
+    background-color: #111111;
+    color: #f9f9f9;
+}
+.hidden {
+    display: none !important;
+}
+form > * {
+    margin-top: 5%;
+}
+#depth-form, #against-stockfish-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    margin-top: 1%;
+}
+.horizontal {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+}
+.darkTheme button {
+    width: fit-content;
+    padding: 0.7em;
+    border-radius: 5px;
+    border: none;
+    background-color: #eee;
+    color: #000;
+}
+button {
+    width: fit-content;
+    padding: 0.7em;
+    border-radius: 5px;
+    background-color: #888;
+    color: #fff;
+    border: 1.5px solid #000;
+}
+button:hover {
+    cursor: pointer
+}
+h1 {
+    margin-bottom: 0;
+}
+.title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+main {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+}
+.title h3 {
+    margin-top: 0;
+}
+.dark {
+    width: var(--square-width);
+    height: var(--square-width);
+    background-color: #7f4d08;
+    color: #e2e2e2; 
+}
+.light {
+    width: var(--square-width);
+    height: var(--square-width);
+    background-color: #ffb753;
+    color: #252525;
+}
+.board {
+    width: fit-content;
+    height: fit-content;
+    max-width: calc(var(--square-width) * 8);
+    max-height: calc(var(--square-width) * 8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.row {
+    width: fit-content;
+    height: fit-content;
+    max-width: calc(var(--square-width) * 8);
+    max-height: var(--square-width);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.square, .row p {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--square-width);
+    min-height: var(--square-width);
+}
+.square img {
+    z-index: 2;
+    width: 65px;
+    height: 65px;
+    cursor: pointer;
+}
+.row .move::after {
+    content: "";
+    display: block;
+    background-color: #00000044;
+    border-radius: 100%;
+    width: 32%;
+    height: 32%;
+}
+.row .capture img {
+    content: "";
+    display: block;
+    background-color: #00000044;
+    border-radius: 100%;
+    width: 100%;
+    height: 100%;
+}
+.right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+    width: 300px;
+    max-height: 570px;
+    border-radius: 5px;
+    border: 3px solid #000;
+    padding: 10px
+}
+.right ol {
+    overflow: auto;
+}
+ol li p:first-of-type {
+    display: inline-block;
+    margin-right: 40px;
+}
+ol li p:nth-of-type(2) {
+    display: inline-block;
+}
+.errors {
+    color: red;
+    font-weight: bold;
+}
+.top {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    margin-bottom: 7%;
+}
+#thinking-animation {
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+}
+a {
+    color: inherit;
+}
+footer {
+    background-color: #090025;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    max-height: 10vh;
+    margin-top: 2%;
+    color: #fff;
+}
+footer > * {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+.passion {
+    background-image: linear-gradient(to right, #ff5fe7, #feb47b, #94fdff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-style: italic;
+}
+#playBtn {
+    margin-top: 0.5%;
+}
+.eval-bar {
+    width: 30px;
+    height: calc(var(--square-width) * 8);
+    background-color: #fff;
+    position: relative;
+    top: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    border: solid 2.5px #727272;
+    font-size: 0.6em;
+    font-family: sans-serif;
+}
+
+.eval-black {
+    height: 50%;
+    position: relative;
+    background-color: #070707;
+    transition: all 1s ease;
+}
+
+.white-eval{
+    color: #000;
+}

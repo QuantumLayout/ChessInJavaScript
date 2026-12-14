@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Naskh+Arabic:wght@400..700&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="title">
+        <h1>Cool little chess game</h1>
+        <p>Open the console for <i>some extra details</i> !</p>
+        <button id="playBtn">Play against stockfish</button>
+        <p>OR</p>
+        <button id="loopBtn">Let stockfish play  with itself</button>
+        <form id="depth-form" class="hidden">
+            <label>Stockfish 1 (White) Depth</label>
+            <input id="st1-d" type="number" required>
+            <label>Stockfish 2 (Black) Depth</label>
+            <input id="st2-d" type="number" required>
+            <input type="submit" value="GO" style="width:min-content">
+        </form>
+        <form id="against-stockfish-form" class="hidden">
+            <div class="horizontal">
+                <div>
+                    <input type="radio" name="color">
+                    <label>White</label>
+                </div>
+                <div>
+                    <input type="radio" name="color">
+                    <label>Black</label>
+                </div>
+            </div>
+            <label>Stockfish Depth</label>
+            <input id="st-d" type="number">
+            <input type="submit" value="GO" style="width:min-content">
+        </form>
+    </div>
+    <button id="theme-toggle">Dark!</button>
+    <button id="indexes-toggle">Show indexes</button>
+    <button id="stop-button">Stop Game</button>
+    <a href="../index.html"><button>Go Back</button></a>
+    <main>
+        <div class="left">
+            <div class="top">
+                <p id="writeWhosTurnItIsHEREAndOnlyHERE!!!">WHITE to move</p>
+                <div id="thinking-animation"></div>
+                <p id="thinking-text"></p>
+            </div>
+            <div class="board" id="board">
+                <div class="row0 row 0">
+                    <p>8</p>
+                    <div class="square0 square index-number-8 light 0"></div>
+                    <div class="square1 square dark 1"></div>
+                    <div class="square2 square light 2"></div>
+                    <div class="square3 square dark 3"></div>
+                    <div class="square4 square light 4"></div>
+                    <div class="square5 square dark 5"></div>
+                    <div class="square6 square light 6"></div>
+                    <div class="square7 square dark 7"></div>
+                </div>
+                <div class="row1 row 1">
+                    <p>7</p>
+                    <div class="square0 square index-number-7 dark 0"></div>
+                    <div class="square1 square light 1"></div>
+                    <div class="square2 square dark 2"></div>
+                    <div class="square3 square light 3"></div>
+                    <div class="square4 square dark 4"></div>
+                    <div class="square5 square light 5"></div>
+                    <div class="square6 square dark 6"></div>
+                    <div class="square7 square light 7"></div>
+                </div>
+                <div class="row2 row 2">
+                    <p>6</p>
+                    <div class="square0 square index-number-6 light 0"></div>
+                    <div class="square1 square dark 1"></div>
+                    <div class="square2 square light 2"></div>
+                    <div class="square3 square dark 3"></div>
+                    <div class="square4 square light 4"></div>
+                    <div class="square5 square dark 5"></div>
+                    <div class="square6 square light 6"></div>
+                    <div class="square7 square dark 7"></div>
+                </div>
+                <div class="row3 row 3">
+                    <p>5</p>
+                    <div class="square0 square index-number-5 dark 0"></div>
+                    <div class="square1 square light 1"></div>
+                    <div class="square2 square dark 2"></div>
+                    <div class="square3 square light 3"></div>
+                    <div class="square4 square dark 4"></div>
+                    <div class="square5 square light 5"></div>
+                    <div class="square6 square dark 6"></div>
+                    <div class="square7 square light 7"></div>
+                </div>
+                <div class="row4 row 4">
+                    <p>4</p>
+                    <div class="square0 square index-number-4 light 0"></div>
+                    <div class="square1 square dark 1"></div>
+                    <div class="square2 square light light 2"></div>
+                    <div class="square3 square dark dark 3"></div>
+                    <div class="square4 square light 4"></div>
+                    <div class="square5 square dark 5"></div>
+                    <div class="square6 square light 6"></div>
+                    <div class="square7 square dark 7"></div>
+                </div>
+                <div class="row5 row 5">
+                    <p>3</p>
+                    <div class="square0 square index-number-3 dark 0"></div>
+                    <div class="square1 square light 1"></div>
+                    <div class="square2 square dark 2"></div>
+                    <div class="square3 square light 3"></div>
+                    <div class="square4 square dark 4"></div>
+                    <div class="square5 square light 5"></div>
+                    <div class="square6 square dark 6"></div>
+                    <div class="square7 square light 7"></div>
+                </div>
+                <div class="row6 row 6">
+                    <p>2</p>
+                    <div class="square0 square index-number-2 light 0"></div>
+                    <div class="square1 square dark 1"></div>
+                    <div class="square2 square light 2"></div>
+                    <div class="square3 square dark 3"></div>
+                    <div class="square4 square light 4"></div>
+                    <div class="square5 square dark 5"></div>
+                    <div class="square6 square light 6"></div>
+                    <div class="square7 square dark 7"></div>
+                </div>
+                <div class="row7 row 7">
+                    <p>1</p>
+                    <div class="index-letter-a index-number-1 square0 square dark 0"></div>
+                    <div class="index-letter-b square1 square light 1"></div>
+                    <div class="index-letter-c square2 square dark 2"></div>
+                    <div class="index-letter-d square3 square light 3"></div>
+                    <div class="index-letter-e square4 square dark 4"></div>
+                    <div class="index-letter-f square5 square light 5"></div>
+                    <div class="index-letter-g square6 square dark 6"></div>
+                    <div class="index-letter-h square7 square light 7"></div>
+                </div>
+                <div class="row8 row 8 letters-row">
+                    <p></p>
+                    <p>a</p>
+                    <p>b</p>
+                    <p>c</p>
+                    <p>d</p>
+                    <p>e</p>
+                    <p>f</p>
+                    <p>g</p>
+                    <p>h</p>
+                </div>
+            </div>
+        </div>
+        <div class="right">
+            <ol>
+                
+            </ol>
+            <div class="messages-box" id="messages-box">
+                <p class="main-messages"></p>
+                <p class="errors" id="errors"></p>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <p class="footer-top">Made by me with <span class="passion">passion</span></p>
+        <p class="footer-bottom">&copy; 2026 - All rights reserved</p>
+        <p class="footer-nonesense">Read our <a href="../nonesense/privacy.html">Privacy policy</a> and <a href="../nonesense/terms-of-use.html">Terms of use</a></p>
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>
